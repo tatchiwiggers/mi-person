@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/tatchiwiggers/mi-person/actions/workflows/ci.yml/badge.svg)](https://github.com/tatchiwiggers/mi-person/actions/workflows/ci.yml)
 
+**Live demo: [mi-person.streamlit.app](https://mi-person.streamlit.app)**
+
 **say the right thing at the right time.** Paste a short English text and mi-person tells you how the person feels and how you might reply:
 
 - 🏠 **mi-person:** analyze one text.
