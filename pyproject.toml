@@ -1,0 +1,10 @@
+[project]
+name = "mi-person"
+version = "2.0.0"
+description = "Sentiment and emotion detection for short English texts, trained on GoEmotions."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

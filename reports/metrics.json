@@ -1,0 +1,345 @@
+{
+  "dataset": {
+    "name": "GoEmotions (simplified)",
+    "source": "google-research-datasets/go_emotions",
+    "rows": {
+      "train": 43410,
+      "validation": 5426,
+      "test": 5427
+    }
+  },
+  "sentiment": {
+    "alpha": 1.0,
+    "validation_macro_f1": 0.6786,
+    "test": {
+      "accuracy": 0.7,
+      "macro_f1": 0.6902,
+      "per_class": {
+        "negative": {
+          "precision": 0.6248,
+          "recall": 0.6343,
+          "f1": 0.6295,
+          "support": 1184
+        },
+        "neutral": {
+          "precision": 0.6129,
+          "recall": 0.7117,
+          "f1": 0.6586,
+          "support": 1606
+        },
+        "positive": {
+          "precision": 0.8445,
+          "recall": 0.729,
+          "f1": 0.7825,
+          "support": 2026
+        }
+      },
+      "confusion_matrix": [
+        [
+          751,
+          331,
+          102
+        ],
+        [
+          293,
+          1143,
+          170
+        ],
+        [
+          158,
+          391,
+          1477
+        ]
+      ]
+    },
+    "vader_test": {
+      "accuracy": 0.6474,
+      "macro_f1": 0.6221,
+      "per_class": {
+        "negative": {
+          "precision": 0.554,
+          "recall": 0.6672,
+          "f1": 0.6054,
+          "support": 1184
+        },
+        "neutral": {
+          "precision": 0.6704,
+          "recall": 0.4078,
+          "f1": 0.5072,
+          "support": 1606
+        },
+        "positive": {
+          "precision": 0.6933,
+          "recall": 0.8258,
+          "f1": 0.7538,
+          "support": 2026
+        }
+      },
+      "confusion_matrix": [
+        [
+          790,
+          163,
+          231
+        ],
+        [
+          442,
+          655,
+          509
+        ],
+        [
+          194,
+          159,
+          1673
+        ]
+      ]
+    },
+    "bootstrap_95ci": {
+      "model_macro_f1": [
+        0.6772,
+        0.703
+      ],
+      "vader_macro_f1": [
+        0.6081,
+        0.6366
+      ],
+      "difference_macro_f1": [
+        0.0504,
+        0.086
+      ]
+    },
+    "rows": {
+      "train": {
+        "used": 38428,
+        "excluded_mixed_or_ambiguous": 4982
+      },
+      "validation": {
+        "used": 4806,
+        "excluded_mixed_or_ambiguous": 620
+      },
+      "test": {
+        "used": 4816,
+        "excluded_mixed_or_ambiguous": 611
+      }
+    }
+  },
+  "emotions": {
+    "alpha": 0.5,
+    "validation_macro_f1": 0.4935,
+    "test": {
+      "macro_f1": 0.4571,
+      "micro_f1": 0.528,
+      "macro_f1_bootstrap_95ci": [
+        0.4339,
+        0.476
+      ],
+      "per_emotion": {
+        "admiration": {
+          "precision": 0.5883,
+          "recall": 0.6806,
+          "f1": 0.6311,
+          "support": 504,
+          "threshold": 0.59
+        },
+        "amusement": {
+          "precision": 0.7134,
+          "recall": 0.8864,
+          "f1": 0.7905,
+          "support": 264,
+          "threshold": 0.48
+        },
+        "anger": {
+          "precision": 0.433,
+          "recall": 0.4242,
+          "f1": 0.4286,
+          "support": 198,
+          "threshold": 0.64
+        },
+        "annoyance": {
+          "precision": 0.2037,
+          "recall": 0.5125,
+          "f1": 0.2916,
+          "support": 320,
+          "threshold": 0.41
+        },
+        "approval": {
+          "precision": 0.244,
+          "recall": 0.3476,
+          "f1": 0.2867,
+          "support": 351,
+          "threshold": 0.56
+        },
+        "caring": {
+          "precision": 0.2454,
+          "recall": 0.2963,
+          "f1": 0.2685,
+          "support": 135,
+          "threshold": 0.68
+        },
+        "confusion": {
+          "precision": 0.3779,
+          "recall": 0.4248,
+          "f1": 0.4,
+          "support": 153,
+          "threshold": 0.7
+        },
+        "curiosity": {
+          "precision": 0.3664,
+          "recall": 0.3768,
+          "f1": 0.3715,
+          "support": 284,
+          "threshold": 0.67
+        },
+        "desire": {
+          "precision": 0.4483,
+          "recall": 0.3133,
+          "f1": 0.3688,
+          "support": 83,
+          "threshold": 0.78
+        },
+        "disappointment": {
+          "precision": 0.1931,
+          "recall": 0.298,
+          "f1": 0.2344,
+          "support": 151,
+          "threshold": 0.5
+        },
+        "disapproval": {
+          "precision": 0.2406,
+          "recall": 0.4794,
+          "f1": 0.3204,
+          "support": 267,
+          "threshold": 0.51
+        },
+        "disgust": {
+          "precision": 0.54,
+          "recall": 0.439,
+          "f1": 0.4843,
+          "support": 123,
+          "threshold": 0.69
+        },
+        "embarrassment": {
+          "precision": 0.325,
+          "recall": 0.3514,
+          "f1": 0.3377,
+          "support": 37,
+          "threshold": 0.46
+        },
+        "excitement": {
+          "precision": 0.25,
+          "recall": 0.4563,
+          "f1": 0.323,
+          "support": 103,
+          "threshold": 0.52
+        },
+        "fear": {
+          "precision": 0.6456,
+          "recall": 0.6538,
+          "f1": 0.6497,
+          "support": 78,
+          "threshold": 0.61
+        },
+        "gratitude": {
+          "precision": 0.9109,
+          "recall": 0.9006,
+          "f1": 0.9057,
+          "support": 352,
+          "threshold": 0.64
+        },
+        "grief": {
+          "precision": 0.3636,
+          "recall": 0.6667,
+          "f1": 0.4706,
+          "support": 6,
+          "threshold": 0.42
+        },
+        "joy": {
+          "precision": 0.5189,
+          "recall": 0.5963,
+          "f1": 0.5549,
+          "support": 161,
+          "threshold": 0.68
+        },
+        "love": {
+          "precision": 0.7297,
+          "recall": 0.7941,
+          "f1": 0.7606,
+          "support": 238,
+          "threshold": 0.69
+        },
+        "nervousness": {
+          "precision": 0.2727,
+          "recall": 0.2609,
+          "f1": 0.2667,
+          "support": 23,
+          "threshold": 0.54
+        },
+        "optimism": {
+          "precision": 0.6121,
+          "recall": 0.543,
+          "f1": 0.5755,
+          "support": 186,
+          "threshold": 0.75
+        },
+        "pride": {
+          "precision": 0.625,
+          "recall": 0.3125,
+          "f1": 0.4167,
+          "support": 16,
+          "threshold": 0.79
+        },
+        "realization": {
+          "precision": 0.3309,
+          "recall": 0.3172,
+          "f1": 0.3239,
+          "support": 145,
+          "threshold": 0.64
+        },
+        "relief": {
+          "precision": 0.0938,
+          "recall": 0.2727,
+          "f1": 0.1395,
+          "support": 11,
+          "threshold": 0.41
+        },
+        "remorse": {
+          "precision": 0.5054,
+          "recall": 0.8393,
+          "f1": 0.6309,
+          "support": 56,
+          "threshold": 0.45
+        },
+        "sadness": {
+          "precision": 0.4904,
+          "recall": 0.4936,
+          "f1": 0.492,
+          "support": 156,
+          "threshold": 0.66
+        },
+        "surprise": {
+          "precision": 0.3964,
+          "recall": 0.4752,
+          "f1": 0.4323,
+          "support": 141,
+          "threshold": 0.61
+        },
+        "neutral": {
+          "precision": 0.5264,
+          "recall": 0.826,
+          "f1": 0.643,
+          "support": 1787,
+          "threshold": 0.43
+        }
+      },
+      "float32_decisions_changed": 0
+    },
+    "reference": {
+      "model": "fine-tuned BERT (Demszky et al., 2020)",
+      "test_macro_f1": 0.46
+    }
+  },
+  "trained_at": "2026-12-16 14:00 UTC",
+  "versions": {
+    "python": "3.12.8",
+    "scikit-learn": "1.10.0"
+  }
+}

@@ -1,0 +1,6 @@
+# Retraining (python -m mi_person.train) and tests.
+-r requirements.txt
+pyarrow==26.0.1
+pytest==9.2.0
+requests==2.34.2
+vaderSentiment==3.3.2
