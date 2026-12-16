@@ -1,8 +1,15 @@
-*.egg-info
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
 .coverage
-.ipynb_checkpoints
-.DS_Store
-raw_data/
-*.csv
-**/__pycache__/
+
+# Downloaded GoEmotions parquet files (python -m mi_person.train fetches them again)
+data/raw/
+
+# Local secrets and editor/OS noise
 .env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.DS_Store
