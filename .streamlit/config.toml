@@ -1,9 +1,10 @@
+# The original mi-person look: snow background, crimson buttons, sage accents.
 [theme]
-base = "dark"
-backgroundColor = "#191919"           # chart surface the dark palette was validated against
-secondaryBackgroundColor = "#262626"
-textColor = "#efefef"
-primaryColor = "#338ced"
+base = "light"
+backgroundColor = "#FFFAFA"
+secondaryBackgroundColor = "#EEF4EF"
+textColor = "#131111"
+primaryColor = "#C60C35"
 
 [server]
 headless = true

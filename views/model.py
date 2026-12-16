@@ -3,14 +3,20 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from mi_person.ui import BLUE, GRAY, HEAT_HIGH, HEAT_LOW, INK, INK_2, SENTIMENT_ORDER, SURFACE, metrics, show
+from mi_person.catalog import label
+from mi_person.ui import (GROUP_COLORS, GROUP_ORDER, INK, INK_2, SENTIMENT_ORDER, SURFACE, color, group_of,
+                          metrics, show)
+
+MODEL, VADER = "#2b6cb0", "#9a9393"  # this model (blue) vs the baseline (gray)
+HEAT_LOW, HEAT_HIGH = "#eaf2fd", "#0e3d7e"
 
 m = metrics()
 sent, emo = m["sentiment"], m["emotions"]
 ci = sent["bootstrap_95ci"]
 rows = m["dataset"]["rows"]
 
-st.title("How it works")
+st.title("mi-model")
+st.markdown("### how accurate is mi-person?")
 st.write(
     f"""
 Both models learn from **GoEmotions**, {sum(rows.values()):,} Reddit comments that people labelled with
@@ -47,7 +53,7 @@ compare = pd.DataFrame({
     "low": [ci["model_macro_f1"][0], ci["vader_macro_f1"][0]],
     "high": [ci["model_macro_f1"][1], ci["vader_macro_f1"][1]],
 })
-tool_color = alt.Color("tool:N", scale=alt.Scale(domain=["This model", "VADER"], range=[BLUE, GRAY]), legend=None)
+tool_color = alt.Color("tool:N", scale=alt.Scale(domain=["This model", "VADER"], range=[MODEL, VADER]), legend=None)
 y = alt.Y("tool:N", title=None, sort=["This model", "VADER"], axis=alt.Axis(labelColor=INK, labelFontSize=13))
 x_scale = alt.Scale(domain=[0.55, 0.75])
 tooltip = ["tool", alt.Tooltip("macro_f1:Q", title="macro F1", format=".3f"),
@@ -79,7 +85,7 @@ show(
         y=alt.Y("sentiment:N", sort=SENTIMENT_ORDER, title=None, axis=alt.Axis(labelColor=INK, labelFontSize=13)),
         yOffset=alt.YOffset("tool:N", sort=["This model", "VADER"]),
         x=alt.X("f1:Q", scale=alt.Scale(domain=[0, 1]), title="F1 on the test set"),
-        color=alt.Color("tool:N", scale=alt.Scale(domain=["This model", "VADER"], range=[BLUE, GRAY]),
+        color=alt.Color("tool:N", scale=alt.Scale(domain=["This model", "VADER"], range=[MODEL, VADER]),
                         legend=alt.Legend(title=None, orient="top")),
         stroke=alt.value(SURFACE), strokeWidth=alt.value(2),  # 2px gap between neighbouring bars
         tooltip=["sentiment", "tool", alt.Tooltip("f1:Q", format=".3f"),
@@ -137,32 +143,35 @@ st.write(
 per_emotion = (pd.DataFrame(emo["test"]["per_emotion"]).T.rename_axis("emotion").reset_index()
                .sort_values("f1", ascending=False))
 per_emotion["support"] = per_emotion["support"].astype(int)
+per_emotion["group"] = per_emotion["emotion"].map(group_of)
+per_emotion["name"] = per_emotion["emotion"].map(label)
 st.write(
     "Emotions with clear words do well (*gratitude*, *amusement*, *love*). The weakest are rare ones with "
     "few examples to learn from (*relief*, *nervousness*) and vague ones that overlap with their neighbours "
     "(*disappointment*, *caring*, *approval*, *annoyance*). Some emotions have very few test comments "
     "(*grief* has 6), so their scores are noisy: hover a bar to see how many."
 )
-order = per_emotion["emotion"].tolist()
+order = per_emotion["name"].tolist()
 avg = emo["test"]["macro_f1"]
 show(
     (
-        alt.Chart(per_emotion).mark_bar(cornerRadiusEnd=4, color=BLUE, height=12).encode(
-            y=alt.Y("emotion:N", sort=order, title=None, axis=alt.Axis(labelColor=INK, labelFontSize=12)),
+        alt.Chart(per_emotion).mark_bar(cornerRadiusEnd=4, height=12).encode(
+            y=alt.Y("name:N", sort=order, title=None, axis=alt.Axis(labelColor=INK, labelFontSize=12)),
+            color=color("group", GROUP_ORDER, GROUP_COLORS, alt.Legend(title=None, orient="top")),
             x=alt.X("f1:Q", scale=alt.Scale(domain=[0, 1]), title="F1 on the test set"),
-            tooltip=["emotion", alt.Tooltip("f1:Q", format=".3f"), alt.Tooltip("precision:Q", format=".3f"),
+            tooltip=["emotion", "group", alt.Tooltip("f1:Q", format=".3f"), alt.Tooltip("precision:Q", format=".3f"),
                      alt.Tooltip("recall:Q", format=".3f"), alt.Tooltip("support:Q", title="test comments"),
                      alt.Tooltip("threshold:Q", title="cut-off", format=".2f")],
         )
         + alt.Chart(pd.DataFrame({"x": [avg]})).mark_rule(color=INK_2, strokeDash=[4, 3]).encode(x="x:Q")
         # Label the rule on the weakest emotion's row, where the bar stops well short of it.
-        + alt.Chart(pd.DataFrame({"x": [avg], "emotion": [order[-1]], "label": [f"average {avg:.2f}"]}))
+        + alt.Chart(pd.DataFrame({"x": [avg], "name": [order[-1]], "label": [f"average {avg:.2f}"]}))
         .mark_text(align="left", dx=6, color=INK_2, fontSize=12)
-        .encode(x="x:Q", y=alt.Y("emotion:N", sort=order), text="label:N")
-    ).properties(height=28 * 18)
+        .encode(x="x:Q", y=alt.Y("name:N", sort=order), text="label:N")
+    ).properties(height=28 * 23)
 )
 with st.expander("Per-emotion numbers as a table"):
-    st.dataframe(per_emotion, hide_index=True, width="stretch")
+    st.dataframe(per_emotion.drop(columns="name"), hide_index=True, width="stretch")
 
 st.header("Limits")
 st.write(
