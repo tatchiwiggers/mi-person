@@ -2,14 +2,21 @@
 
 [![CI](https://github.com/tatchiwiggers/mi-person/actions/workflows/ci.yml/badge.svg)](https://github.com/tatchiwiggers/mi-person/actions/workflows/ci.yml)
 
-Paste a short English text and get back two things:
+**say the right thing at the right time.** Paste a short English text and mi-person tells you how the person feels and how you might reply:
 
-- **Sentiment:** positive, negative or neutral, with probabilities.
-- **Emotions:** which of 27 emotions it expresses, such as gratitude, annoyance, surprise or nervousness. A text can have several.
+- 🏠 **mi-person:** analyze one text.
+  - The sentiment (🙂 positive, 😐 neutral, 🙁 negative) with probabilities.
+  - Which of 27 emotions come through, shown as emoji cards.
+  - A tip on how to reply.
+  - The words that gave it away, highlighted in the text.
+- 🪄 **mi-analysis:** score a whole CSV (or the built-in sample of 30 reviews).
+  - The overall mood and the most common emotions.
+  - A "reply to these first" list of the most negative texts.
+  - Filterable results, with a download.
+- 📢 **mi-project:** the idea behind the app and all 28 emotions, with how often each appears.
+- 🔬 **mi-model:** how accurate the models are, with honest test-set numbers and charts.
 
-There is also a **batch mode**: upload a CSV of comments or reviews and download it back with a sentiment and emotions for each row.
-
-The app is built with Streamlit. The models are trained on Google's **GoEmotions** dataset and evaluated honestly on its held-out test set, against a standard baseline and a published one.
+The app is built with Streamlit, in the original 2022 look. The models are trained on Google's **GoEmotions** dataset and evaluated honestly on its held-out test set, against a standard baseline and a published one.
 
 ## Results
 
@@ -63,7 +70,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 streamlit run streamlit_app.py     # the app, at http://localhost:8501
-python -m pytest                   # 24 tests: labels, data, predictions, app pages
+python -m pytest                   # 30 tests: labels, data, predictions, explanations, app pages
 python -m mi_person.train          # retrain (~5 min on 4 CPUs): rewrites models/ and reports/metrics.json
 ```
 
@@ -76,15 +83,19 @@ The trained models are committed in `models/` (about 8 MB), so the app runs with
 ```
 mi_person/
   labels.py     emotion names and the sentiment grouping
+  catalog.py    emoji, reply tip and group for each emotion
   data.py       downloads and loads the GoEmotions splits
   train.py      training, threshold tuning, evaluation, bootstrap intervals
-  predict.py    loads the models; analyze() for one text, predict_batch() for many
-  ui.py         shared colours and chart styling for the app
-views/          the three app pages: analyze, batch CSV, how it works
+  predict.py    analyze() for one text, predict_batch() for many, explain() for word-level pulls
+  ui.py         the mi-person look: colours, CSS, chart styling, cards, highlighted text
+views/          the four app pages: home, analysis, project, model
+assets/         sample_reviews.csv, the built-in demo dataset
 models/         trained models (joblib)
 reports/        metrics.json, written by train.py
 tests/          pytest suite, run by GitHub Actions on every push and pull request
 ```
+
+**Which words gave it away.** Both models are linear. So each word's pull toward positive or negative is its TF-IDF value times the difference between its positive and negative weights. A word pair splits its pull between its two words. This is exact for this model, not an approximation.
 
 ## Credits
 

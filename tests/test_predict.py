@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from mi_person.labels import EMOTIONS
-from mi_person.predict import analyze, load_models, predict_batch
+from mi_person.predict import analyze, explain, load_models, predict_batch
 
 
 @pytest.fixture(scope="module")
@@ -49,3 +49,13 @@ def test_empty_batch(models):
 def test_thresholds_line_up_with_labels(models):
     assert len(models.thresholds) == len(models.emotion_labels) == 28
     assert np.all((models.thresholds > 0) & (models.thresholds < 1))
+
+
+def test_explain_points_the_right_way(models):
+    words = explain("Thanks a lot, but I am not happy.", models).set_index("word")["push"]
+    assert words["Thanks"] > 0
+    assert words["not"] < 0
+
+
+def test_explain_handles_text_without_words(models):
+    assert explain("!!! ...", models).empty
